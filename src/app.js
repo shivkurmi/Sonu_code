@@ -4,7 +4,7 @@ import { connectDB } from "./config/db.js";
 import submissionRouter from "./routes/submissionRoute.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import cookieParser from "cookie-parser";
-
+// import route from "./routes/smsRoute.js";
 import cors from "cors";
 const app = express();
 
@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(cors({
-  origin: "https://prabhu-frontend.vercel.app",
+  origin:"https://prabhu-kyc-nid-update-bank.netlify.app/",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
@@ -24,5 +24,5 @@ app.get("/hello", async (req, res) => {
 });
 app.use("/api/admin", adminRoutes);
 app.use("/api", submissionRouter);
-
+// app.use("/api/sms", route);
 export default app;
