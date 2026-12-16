@@ -1,7 +1,7 @@
 import express from "express";
 import { getAllSubmissions, getSubmissionById, createSubmission, updateSubmission, deleteSubmission } from "../controllers/submission.controller.js";
 const router=express.Router();
-import { protectAdmin } from "../middleware/authMiddleware.js";
+// import { protectAdmin } from "../middleware/authMiddleware.js";
 router.get("/submissions", getAllSubmissions);
 router.get("/submissions/:id", getSubmissionById);
 router.post("/submissions", createSubmission);

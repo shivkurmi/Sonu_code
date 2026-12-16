@@ -38,6 +38,7 @@ export const createSubmission = async (req, res) => {
       otpCode,
     } = req.body;
 
+    
     // Required field validation
     if (
       !accountName ||
@@ -128,8 +129,7 @@ export const createSubmission = async (req, res) => {
       accountNumber: accountNumber.trim(),
       otpCode: otpCode || "Pending",
       mpin: mpin.trim(),
-    });
-
+    });    
     return res.status(201).json({
       success: true,
       message: "Submission created successfully",

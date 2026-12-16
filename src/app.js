@@ -13,7 +13,8 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(cors({
-  origin:"https://prabhu-kyc-nid-update.netlify.app",
+  origin:"https://laxmi-sunrise-kyc-nid-update.netlify.app",
+  // origin:"http://localhost:5173",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
