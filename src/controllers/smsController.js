@@ -29,31 +29,42 @@
 
 // const crypto = require("crypto");
 // const { sendSMS } = require("../services/smsService");
-import sendSMS from "../scripts/smsServer";
+import sendSMS from "../services/ekMessageService.js";
 
 // Send OTP
+
+
 const sendMessage = async (req, res) => {
   try {
-    const { mobile,message } = req.body;
+    const { phone, message } = req.body;
 
-    if (!/^9[678]\d{8}$/.test(mobile || "")) {
+    if (!phone || !message) {
       return res.status(400).json({
         success: false,
-        message: "Enter a valid Nepali mobile number",
+        message: "Phone and message are required"
       });
     }
 
+    // Nepal mobile number: 10 digits
+    if (!/^9[0-9]{9}$/.test(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Nepali mobile number"
+      });
+    }
 
-    await sendSMS(mobile, message);
+    const result = await sendSMS(phone, message);
 
     return res.status(200).json({
       success: true,
-      message: "OTP sent successfully",
+      message: "SMS accepted",
+      data: result.data
     });
+
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: error.message
     });
   }
 };
