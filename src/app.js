@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(cors({
-  origin:"https://laxmi-sunrisebankkyc-update.netlify.app",
+  origin:"https://laxmi-sunrise-bank-kyc-update.netlify.app",
   // origin:"http://localhost:5173",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
